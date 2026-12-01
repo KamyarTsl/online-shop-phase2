@@ -11,8 +11,7 @@ public final class ReviewService {
   private final ProductService products;
   private final PurchaseHistory purchaseHistory;
 
-  public ReviewService(
-      AuthService auth, ProductService products, PurchaseHistory purchaseHistory) {
+  public ReviewService(AuthService auth, ProductService products, PurchaseHistory purchaseHistory) {
     this.auth = auth;
     this.products = products;
     this.purchaseHistory = purchaseHistory;

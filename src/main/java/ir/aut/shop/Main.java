@@ -64,7 +64,15 @@ public final class Main {
             java.util.Arrays.asList("images/mouse.png")));
     auth.logout(admin);
     new ShopCli(
-            input, System.out, auth, users, products, carts, orders, payments, reviews,
+            input,
+            System.out,
+            auth,
+            users,
+            products,
+            carts,
+            orders,
+            payments,
+            reviews,
             gateway::nextOutcome)
         .run();
   }
