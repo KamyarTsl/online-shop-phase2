@@ -1,0 +1,35 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+rankdir=TB;
+CartView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>CartView</B></TD></TR><TR><TD ALIGN="LEFT">+ lines() : List&lt;OrderLine&gt;<BR ALIGN="LEFT"/>+ total() : Money<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+OrderView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>OrderView</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ ownerId() : String<BR ALIGN="LEFT"/>+ lines() : List&lt;OrderLine&gt;<BR ALIGN="LEFT"/>+ address() : Address<BR ALIGN="LEFT"/>+ status() : OrderStatus<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PaymentView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>PaymentView</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ orderId() : String<BR ALIGN="LEFT"/>+ amount() : Money<BR ALIGN="LEFT"/>+ status() : PaymentStatus<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ProfileView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>ProfileView</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ role() : Role<BR ALIGN="LEFT"/>+ addresses() : Address&gt;<BR ALIGN="LEFT"/>+ defaultAddressId() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ProductView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>ProductView</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ data() : ProductData<BR ALIGN="LEFT"/>+ availableStock() : int<BR ALIGN="LEFT"/>+ averageRating() : double<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ReviewView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>ReviewView</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ displayName() : String<BR ALIGN="LEFT"/>+ text() : String<BR ALIGN="LEFT"/>+ rating() : Integer<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+StockView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>StockView</B></TD></TR><TR><TD ALIGN="LEFT">+ productId() : String<BR ALIGN="LEFT"/>+ name() : String<BR ALIGN="LEFT"/>+ physicalStock() : int<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+OrderLine [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>OrderLine</B></TD></TR></TABLE>>];
+Money [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Money</B></TD></TR></TABLE>>];
+Address [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Address</B></TD></TR></TABLE>>];
+ProductData [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>ProductData</B></TD></TR></TABLE>>];
+OrderStatus [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">«enumeration»</FONT><BR/><B>OrderStatus</B></TD></TR></TABLE>>];
+PaymentStatus [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">«enumeration»</FONT><BR/><B>PaymentStatus</B></TD></TR></TABLE>>];
+Role [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">«enumeration»</FONT><BR/><B>Role</B></TD></TR></TABLE>>];
+CartView -> OrderLine [arrowhead=vee label="lines" headlabel="0..*" labeldistance=1.7];
+OrderView -> OrderLine [arrowhead=vee label="lines" headlabel="1..*" labeldistance=1.7];
+CartView -> Money [arrowhead=vee label="total" headlabel="1" labeldistance=1.7];
+OrderView -> Money [arrowhead=vee label="total" headlabel="1" labeldistance=1.7];
+PaymentView -> Money [arrowhead=vee label="amount" headlabel="1" labeldistance=1.7];
+ProfileView -> Address [arrowhead=vee label="addresses" headlabel="0..*" labeldistance=1.7];
+OrderView -> Address [arrowhead=vee label="address" headlabel="0..1" labeldistance=1.7];
+ProfileView -> Role [arrowhead=vee label="role" headlabel="1" labeldistance=1.7];
+OrderView -> OrderStatus [arrowhead=vee label="status" headlabel="1" labeldistance=1.7];
+PaymentView -> PaymentStatus [arrowhead=vee label="status" headlabel="1" labeldistance=1.7];
+ProductView -> ProductData [arrowhead=vee label="data" headlabel="1" labeldistance=1.7];
+{ rank=same; CartView; OrderView; PaymentView; ProfileView; }
+{ rank=same; ProductView; ReviewView; StockView; }
+{ rank=same; OrderLine; Money; Address; ProductData; }
+{ rank=same; OrderStatus; PaymentStatus; Role; }
+}
