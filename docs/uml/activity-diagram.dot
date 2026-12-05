@@ -1,0 +1,48 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+
+node [shape=box style="rounded,filled" fillcolor="#eef4fa" margin="0.12,0.08"];
+edge [arrowhead=vee];
+initial [shape=circle width=0.15 fixedsize=true label="" style=filled fillcolor="#172b3a"];
+finished [shape=doublecircle width=0.19 fixedsize=true label="" style=filled fillcolor="#172b3a"];
+enter [label="Customer enters pay and order ID\nShopCli calls OrderService.detail"];
+owned [shape=diamond label="Order accessible?" fillcolor="#fff7dc"];
+ask [label="ShopCli reads simulated outcome (y/n)
+and calls paymentOutcome.accept"];
+startpay [label="PaymentService.startPayment checks
+order state, address, stock and pending attempts"];
+startok [shape=diamond label="Checks pass?" fillcolor="#fff7dc"];
+gateway [label="Gateway.request returns payment reference
+PaymentService records PENDING attempt\nShopCli prints payment reference"];
+verify [label="PaymentService.verifyPayment checks ownership
+and verifies gateway result"];
+valid [shape=diamond label="Result verified?" fillcolor="#fff7dc"];
+stock [label="OrderService.confirmPayment validates stock again"];
+stockok [shape=diamond label="Stock valid?" fillcolor="#fff7dc"];
+success [label="Deduct stock, log changes and mark order PAID
+Mark payment SUCCEEDED"];
+failed [label="Mark payment FAILED
+Order remains AWAITING_PAYMENT"];
+show [label="ShopCli displays PaymentView"];
+error [label="ShopCli displays error"];
+errorMerge [shape=diamond label="" width=0.19 height=0.19 fixedsize=true fillcolor="#fff7dc"];
+resultMerge [shape=diamond label="" width=0.19 height=0.19 fixedsize=true fillcolor="#fff7dc"];
+initial -> enter -> owned;
+owned -> ask [label="[yes]"];
+owned -> errorMerge [label="[no]"];
+ask -> startpay -> startok;
+startok -> gateway [label="[yes]"];
+startok -> errorMerge [label="[no]"];
+gateway -> verify -> valid;
+valid -> stock [label="[yes]"];
+valid -> failed [label="[no]"];
+stock -> stockok;
+stockok -> success [label="[yes]"];
+stockok -> errorMerge [label="[no]"];
+success -> resultMerge; failed -> resultMerge;
+resultMerge -> show; errorMerge -> error;
+show -> finished; error -> finished;
+
+}
