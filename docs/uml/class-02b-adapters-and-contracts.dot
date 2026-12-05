@@ -1,0 +1,23 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+rankdir=TB;
+AuthService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>AuthService</B></TD></TR></TABLE>>];
+PasswordHasher [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>PasswordHasher</B></TD></TR><TR><TD ALIGN="LEFT">+ hash(String) : String<BR ALIGN="LEFT"/>+ matches(String, String) : boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+RecoveryDelivery [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>RecoveryDelivery</B></TD></TR><TR><TD ALIGN="LEFT">+ deliver(String, String) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ConsoleRecoveryDelivery [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">cli</FONT><BR/><B>ConsoleRecoveryDelivery</B></TD></TR><TR><TD ALIGN="LEFT">- output : PrintStream<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ deliver(String, String) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PaymentService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>PaymentService</B></TD></TR><TR><TD ALIGN="LEFT">+ startPayment(String, String) : String<BR ALIGN="LEFT"/>+ verifyPayment(String, String) :<BR ALIGN="LEFT"/>  PaymentView<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PaymentGateway [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>PaymentGateway</B></TD></TR><TR><TD ALIGN="LEFT">+ request(String, Money) : String<BR ALIGN="LEFT"/>+ verify(String) : GatewayResult<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+SimulatedPaymentGateway [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>SimulatedPaymentGateway</B></TD></TR><TR><TD ALIGN="LEFT">- results : Map&lt;String, GatewayResult&gt;<BR ALIGN="LEFT"/>- nextSuccessful : boolean<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ nextOutcome(boolean) : void<BR ALIGN="LEFT"/>+ request(String, Money) : String<BR ALIGN="LEFT"/>+ verify(String) : GatewayResult<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+GatewayResult [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>GatewayResult</B></TD></TR><TR><TD ALIGN="LEFT">+ orderId() : String<BR ALIGN="LEFT"/>+ amount() : Money<BR ALIGN="LEFT"/>+ verified() : boolean<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ transactionId() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+AuthService -> PasswordHasher [arrowhead=vee label="hasher" headlabel="1" labeldistance=1.7];
+AuthService -> RecoveryDelivery [arrowhead=vee label="delivery" headlabel="1" labeldistance=1.7];
+ConsoleRecoveryDelivery -> RecoveryDelivery [style=dashed arrowhead=empty];
+PaymentService -> PaymentGateway [arrowhead=vee label="gateway" headlabel="1" labeldistance=1.7];
+SimulatedPaymentGateway -> PaymentGateway [style=dashed arrowhead=empty];
+SimulatedPaymentGateway -> GatewayResult [arrowhead=vee label="results" headlabel="0..*" labeldistance=1.7];
+PaymentGateway -> GatewayResult [style=dashed arrowhead=vee label="returns"];
+{ rank=same; AuthService; ConsoleRecoveryDelivery; PaymentService; SimulatedPaymentGateway; }
+{ rank=same; PasswordHasher; RecoveryDelivery; PaymentGateway; GatewayResult; }
+}
