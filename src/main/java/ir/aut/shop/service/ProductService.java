@@ -16,7 +16,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -87,10 +86,7 @@ public final class ProductService {
 
   /** Returns active products satisfying the query, filters and selected ordering. */
   public List<ProductView> search(String query, ProductFilter filter, SortOrder sortOrder) {
-    String term = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
-    if (term.length() > Rules.MAX_SEARCH_LENGTH) {
-      throw new IllegalArgumentException("Search maximum is 100");
-    }
+    String term = ProductSearch.normalizeQuery(query);
     Objects.requireNonNull(filter);
     Objects.requireNonNull(sortOrder);
     if (filter.categoryId() != null) {
@@ -99,64 +95,11 @@ public final class ProductService {
     List<ProductView> result = new ArrayList<>();
     for (Product product : products.values()) {
       if (product.active()) {
-        ProductView value = view(product);
-        String text =
-            (value.data().name() + " " + value.data().description()).toLowerCase(Locale.ROOT);
-        if (text.contains(term) && matches(value, filter)) {
-          result.add(value);
-        }
+        result.add(view(product));
       }
     }
-    // Insertion sort keeps the selected ordering explicit and easy to follow.
-    for (int i = 1; i < result.size(); i++) {
-      ProductView current = result.get(i);
-      int j = i - 1;
-      while (j >= 0 && compareProducts(current, result.get(j), sortOrder) < 0) {
-        result.set(j + 1, result.get(j));
-        j--;
-      }
-      result.set(j + 1, current);
-    }
+    ProductSearch.filterAndSort(result, term, filter, sortOrder);
     return result;
-  }
-
-  private int compareProducts(ProductView first, ProductView second, SortOrder sortOrder) {
-    int result;
-    switch (sortOrder) {
-      case CHEAPEST:
-        result = first.data().price().amount().compareTo(second.data().price().amount());
-        break;
-      case MOST_EXPENSIVE:
-        result = second.data().price().amount().compareTo(first.data().price().amount());
-        break;
-      case NEWEST:
-        result = second.createdAt().compareTo(first.createdAt());
-        break;
-      case MOST_POPULAR:
-        result = Integer.compare(second.sold(), first.sold());
-        break;
-      case TOP_RATED:
-        result = Double.compare(second.averageRating(), first.averageRating());
-        break;
-      default:
-        throw new IllegalArgumentException("Unknown sort order");
-    }
-    if (result == 0) {
-      return first.id().compareTo(second.id());
-    }
-    return result;
-  }
-
-  private boolean matches(ProductView value, ProductFilter filter) {
-    ProductData data = value.data();
-    return (filter.categoryId() == null || data.categoryId().equals(filter.categoryId()))
-        && (filter.minimumPrice() == null
-            || data.price().amount().compareTo(filter.minimumPrice().amount()) >= 0)
-        && (filter.maximumPrice() == null
-            || data.price().amount().compareTo(filter.maximumPrice().amount()) <= 0)
-        && (filter.brand() == null || data.brand().equalsIgnoreCase(filter.brand()))
-        && (filter.minimumRating() == null || value.averageRating() >= filter.minimumRating())
-        && (!filter.inStockOnly() || value.availableStock() > 0);
   }
 
   /** Returns current stock; requires admin access. */
