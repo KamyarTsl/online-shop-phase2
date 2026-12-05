@@ -1,0 +1,43 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+
+rankdir=TB;
+node [shape=component style=filled fillcolor="#e8f0f8" margin="0.16,0.1"];
+edge [style=dashed arrowhead=vee];
+boot [label="«component»
+Application startup
+Main"];
+terminal [label="«component»
+Terminal presentation
+ShopCli, ConsoleRecoveryDelivery"];
+services [label="«component»
+Application services
+Auth, users, catalog, cart, orders,
+payments and reviews"];
+model [label="«component»
+Domain model
+ir.aut.shop.model" fillcolor="#e6f2ee"];
+sim [label="«component»
+Simulated payment
+SimulatedPaymentGateway"];
+recovery [shape=box fillcolor="#fff7dc" label="«interface»
+RecoveryDelivery"];
+gateway [shape=box fillcolor="#fff7dc" label="«interface»
+PaymentGateway"];
+boot -> terminal [label="creates"];
+boot -> services [label="wires"];
+boot -> sim [label="creates"];
+boot -> model [label="seeds catalog", constraint=false];
+terminal -> services [label="uses"];
+terminal -> model [label="uses types and views",constraint=false];
+services -> model [label="uses"];
+services -> recovery [label="requires"];
+services -> gateway [label="requires"];
+terminal -> recovery [label="provides",arrowhead=empty];
+sim -> gateway [label="provides",arrowhead=empty];
+{ rank=same; terminal; sim; }
+{ rank=same; recovery; gateway; model; }
+
+}

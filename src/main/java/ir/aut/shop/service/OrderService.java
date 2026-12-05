@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Coordinates order service operations. */
-public final class OrderService {
+public final class OrderService implements PurchaseHistory {
   private int nextId = 1;
   private final AuthService auth;
   private final UserService users;
@@ -133,7 +133,8 @@ public final class OrderService {
     order.markPaid();
   }
 
-  boolean hasPurchased(String userId, String productId) {
+  @Override
+  public boolean hasPurchased(String userId, String productId) {
     for (Order order : orders.values()) {
       if (order.ownerId().equals(userId) && order.status() != OrderStatus.AWAITING_PAYMENT) {
         for (OrderLine line : order.lines()) {

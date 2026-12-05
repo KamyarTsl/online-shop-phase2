@@ -1,0 +1,32 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+rankdir=TB;
+AuthService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>AuthService</B></TD></TR><TR><TD ALIGN="LEFT">- users : Map&lt;String, User&gt;<BR ALIGN="LEFT"/>- sessions : Map&lt;String, String&gt;<BR ALIGN="LEFT"/>- resets : Map&lt;String, String&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">~ requireUser(String) : User<BR ALIGN="LEFT"/>~ requireAdmin(String) : User<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+UserService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>UserService</B></TD></TR><TR><TD ALIGN="LEFT">- auth : AuthService<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ addAddress(String, Address, boolean)<BR ALIGN="LEFT"/>  : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+CartService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>CartService</B></TD></TR><TR><TD ALIGN="LEFT">- carts : Map&lt;String, Cart&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">~ ownCart(String) : Cart<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+OrderService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>OrderService</B></TD></TR><TR><TD ALIGN="LEFT">- orders : Map&lt;String, Order&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">~ ownOrder(String, String) : Order<BR ALIGN="LEFT"/>~ confirmPayment(Order) : void<BR ALIGN="LEFT"/>+ hasPurchased(String, String) :<BR ALIGN="LEFT"/>  boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PurchaseHistory [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>PurchaseHistory</B></TD></TR><TR><TD ALIGN="LEFT">+ hasPurchased(String, String) :<BR ALIGN="LEFT"/>  boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PaymentService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>PaymentService</B></TD></TR><TR><TD ALIGN="LEFT">- payments : Map&lt;String, Payment&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ startPayment(String, String) : String<BR ALIGN="LEFT"/>+ verifyPayment(String, String) :<BR ALIGN="LEFT"/>  PaymentView<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ReviewService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>ReviewService</B></TD></TR><TR><TD ALIGN="LEFT">- purchaseHistory : PurchaseHistory<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">- eligibleUser(String, String) : User<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ProductService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>ProductService</B></TD></TR><TR><TD ALIGN="LEFT">- products : Map&lt;String, Product&gt;<BR ALIGN="LEFT"/>+ reviews(String) : List&lt;ReviewView&gt;<BR ALIGN="LEFT"/>+ stockChanges(String) :<BR ALIGN="LEFT"/>  List&lt;StockChange&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ search(String, ProductFilter,<BR ALIGN="LEFT"/>  SortOrder) : List&lt;ProductView&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ProductSearch [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>ProductSearch</B></TD></TR><TR><TD ALIGN="LEFT">~ normalizeQuery(String) : String<BR ALIGN="LEFT"/>~ filterAndSort(…) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+UserService -> AuthService [arrowhead=vee label="auth" headlabel="1" labeldistance=1.7];
+CartService -> AuthService [arrowhead=vee label="auth" headlabel="1" labeldistance=1.7];
+CartService -> ProductService [arrowhead=vee label="products" headlabel="1" labeldistance=1.7];
+OrderService -> AuthService [arrowhead=vee label="auth" headlabel="1" labeldistance=1.7];
+OrderService -> UserService [arrowhead=vee label="users" headlabel="1" labeldistance=1.7];
+OrderService -> CartService [arrowhead=vee label="carts" headlabel="1" labeldistance=1.7];
+OrderService -> ProductService [arrowhead=vee label="products" headlabel="1" labeldistance=1.7];
+PaymentService -> OrderService [arrowhead=vee label="orders" headlabel="1" labeldistance=1.7];
+OrderService -> PurchaseHistory [style=dashed arrowhead=empty];
+ReviewService -> PurchaseHistory [arrowhead=vee label="purchaseHistory" headlabel="1" labeldistance=1.7];
+ReviewService -> AuthService [arrowhead=vee label="auth" headlabel="1" labeldistance=1.7];
+ReviewService -> ProductService [arrowhead=vee label="products" headlabel="1" labeldistance=1.7];
+ProductService -> ProductSearch [style=dashed arrowhead=vee label="filters and sorts"];
+{ rank=same; PaymentService; ReviewService; }
+{ rank=same; OrderService; PurchaseHistory; }
+{ rank=same; UserService; CartService; ProductService; }
+{ rank=same; AuthService; ProductSearch; }
+}

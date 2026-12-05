@@ -1,0 +1,26 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+edge [arrowhead=none];
+orders [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e6f2ee"><U>orders : OrderService</U></TD></TR></TABLE>>];
+payments [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e6f2ee"><U>payments : PaymentService</U></TD></TR></TABLE>>];
+order [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e6f2ee"><U>order : Order</U></TD></TR><TR><TD ALIGN="LEFT">id = orderservice-1<BR ALIGN="LEFT"/>ownerId = user-3<BR ALIGN="LEFT"/>status = PAID<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+payment [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e6f2ee"><U>payment : Payment</U></TD></TR><TR><TD ALIGN="LEFT">id = simulatedpaymentgateway-3<BR ALIGN="LEFT"/>orderId = orderservice-1<BR ALIGN="LEFT"/>status = SUCCEEDED<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+line [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e6f2ee"><U>line : OrderLine</U></TD></TR><TR><TD ALIGN="LEFT">productId = productservice-3<BR ALIGN="LEFT"/>productName = Mouse<BR ALIGN="LEFT"/>quantity = 2<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+address [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e6f2ee"><U>address : Address</U></TD></TR><TR><TD ALIGN="LEFT">city = Tehran<BR ALIGN="LEFT"/>title = Home<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+total [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e6f2ee"><U>total : Money</U></TD></TR><TR><TD ALIGN="LEFT">amount = 1000000.00<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+unitPrice [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e6f2ee"><U>unitPrice : Money</U></TD></TR><TR><TD ALIGN="LEFT">amount = 500000.00<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+{ rank=same; orders; payments; }
+{ rank=same; order; payment; }
+{ rank=same; line; address; total; }
+payments -> orders [label="orders"];
+orders -> order [label="orders[orderservice-1]"];
+payments -> payment [label="payments[simulatedpaymentgateway-3]"];
+order -> line [label="lines[0]"];
+order -> address [label="address"];
+order -> total [label="total"];
+payment -> total [label="amount"];
+line -> unitPrice [label="unitPrice"];
+
+}
