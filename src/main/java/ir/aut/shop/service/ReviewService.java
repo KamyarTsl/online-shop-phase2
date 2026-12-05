@@ -9,12 +9,12 @@ public final class ReviewService {
   private int nextId = 1;
   private final AuthService auth;
   private final ProductService products;
-  private final OrderService orders;
+  private final PurchaseHistory purchaseHistory;
 
-  public ReviewService(AuthService auth, ProductService products, OrderService orders) {
+  public ReviewService(AuthService auth, ProductService products, PurchaseHistory purchaseHistory) {
     this.auth = auth;
     this.products = products;
-    this.orders = orders;
+    this.purchaseHistory = purchaseHistory;
   }
 
   /** Adds or replaces a nonblank bounded comment after verifying a paid purchase. */
@@ -38,7 +38,7 @@ public final class ReviewService {
   private User eligibleUser(String sessionId, String productId) {
     User user = auth.requireUser(sessionId);
     products.requireProduct(productId);
-    if (!orders.hasPurchased(user.id(), productId)) {
+    if (!purchaseHistory.hasPurchased(user.id(), productId)) {
       throw new SecurityException("A successfully paid purchase is required");
     }
     return user;

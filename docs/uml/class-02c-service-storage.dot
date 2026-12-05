@@ -1,0 +1,29 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+rankdir=TB;
+AuthService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>AuthService</B></TD></TR><TR><TD ALIGN="LEFT">- users : Map&lt;String, User&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+OrderService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>OrderService</B></TD></TR><TR><TD ALIGN="LEFT">- orders : Map&lt;String, Order&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PaymentService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>PaymentService</B></TD></TR><TR><TD ALIGN="LEFT">- payments : Map&lt;String, Payment&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+CartService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>CartService</B></TD></TR><TR><TD ALIGN="LEFT">- carts : Map&lt;String, Cart&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ProductService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>ProductService</B></TD></TR><TR><TD ALIGN="LEFT">+ categories() : List&lt;Category&gt;<BR ALIGN="LEFT"/>- products : Map&lt;String, Product&gt;<BR ALIGN="LEFT"/>+ reviews(String) : List&lt;ReviewView&gt;<BR ALIGN="LEFT"/>+ stockChanges(String) :<BR ALIGN="LEFT"/>  List&lt;StockChange&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+User [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>User</B></TD></TR></TABLE>>];
+Order [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Order</B></TD></TR></TABLE>>];
+Payment [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Payment</B></TD></TR></TABLE>>];
+Cart [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Cart</B></TD></TR></TABLE>>];
+Category [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Category</B></TD></TR></TABLE>>];
+Product [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Product</B></TD></TR></TABLE>>];
+Review [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Review</B></TD></TR></TABLE>>];
+StockChange [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>StockChange</B></TD></TR></TABLE>>];
+AuthService -> User [arrowhead=vee label="users" headlabel="0..*" labeldistance=1.7];
+OrderService -> Order [arrowhead=vee label="orders" headlabel="0..*" labeldistance=1.7];
+PaymentService -> Payment [arrowhead=vee label="payments" headlabel="0..*" labeldistance=1.7];
+CartService -> Cart [arrowhead=vee label="carts" headlabel="0..*" labeldistance=1.7];
+ProductService -> Category [arrowhead=vee label="categories" headlabel="0..*" labeldistance=1.7];
+ProductService -> Product [arrowhead=vee label="products" headlabel="0..*" labeldistance=1.7];
+ProductService -> Review [arrowhead=vee label="reviews" headlabel="0..*" labeldistance=1.7];
+ProductService -> StockChange [arrowhead=vee label="stockChanges" headlabel="0..*" labeldistance=1.7];
+{ rank=same; ProductService; AuthService; OrderService; PaymentService; CartService; }
+{ rank=same; Category; Product; Review; StockChange; User; Order; Payment; Cart; }
+}

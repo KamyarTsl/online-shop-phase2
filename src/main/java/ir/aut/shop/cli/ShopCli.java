@@ -12,12 +12,12 @@ import ir.aut.shop.service.OrderService;
 import ir.aut.shop.service.PaymentService;
 import ir.aut.shop.service.ProductService;
 import ir.aut.shop.service.ReviewService;
-import ir.aut.shop.service.SimulatedPaymentGateway;
 import ir.aut.shop.service.UserService;
 import java.io.PrintStream;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import java.util.function.Consumer;
 
 /** Terminal presentation; all authorization and business checks remain in services. */
 public final class ShopCli {
@@ -30,7 +30,7 @@ public final class ShopCli {
   private final OrderService orders;
   private final PaymentService payments;
   private final ReviewService reviews;
-  private final SimulatedPaymentGateway gateway;
+  private final Consumer<Boolean> paymentOutcome;
   private String sessionId;
   private boolean running = true;
 
@@ -44,7 +44,7 @@ public final class ShopCli {
       OrderService orders,
       PaymentService payments,
       ReviewService reviews,
-      SimulatedPaymentGateway gateway) {
+      Consumer<Boolean> paymentOutcome) {
     this.input = input;
     this.output = output;
     this.auth = auth;
@@ -54,7 +54,7 @@ public final class ShopCli {
     this.orders = orders;
     this.payments = payments;
     this.reviews = reviews;
-    this.gateway = gateway;
+    this.paymentOutcome = paymentOutcome;
   }
 
   public void run() {
@@ -456,7 +456,7 @@ public final class ShopCli {
   private void pay() {
     String orderId = ask("Order id");
     orders.detail(sessionId, orderId);
-    gateway.nextOutcome(yes("SIMULATOR: successful bank response?"));
+    paymentOutcome.accept(yes("SIMULATOR: successful bank response?"));
     String reference = payments.startPayment(sessionId, orderId);
     output.println("Payment reference: " + reference);
     output.println(payments.verifyPayment(sessionId, reference));

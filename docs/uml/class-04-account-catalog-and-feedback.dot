@@ -1,0 +1,30 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+rankdir=TB;
+User [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>User</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ email() : String<BR ALIGN="LEFT"/>+ role() : Role<BR ALIGN="LEFT"/>+ defaultAddressId() : String<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ validEmail(String) : String<BR ALIGN="LEFT"/>+ putAddress(String, Address, boolean)<BR ALIGN="LEFT"/>  : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Address [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Address</B></TD></TR><TR><TD ALIGN="LEFT">+ recipient() : String<BR ALIGN="LEFT"/>+ phone() : String<BR ALIGN="LEFT"/>+ country() : String<BR ALIGN="LEFT"/>+ city() : String<BR ALIGN="LEFT"/>+ street() : String<BR ALIGN="LEFT"/>+ postalCode() : String<BR ALIGN="LEFT"/>+ title() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Role [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">«enumeration»</FONT><BR/><B>Role</B></TD></TR><TR><TD ALIGN="LEFT">+ CUSTOMER : Role<BR ALIGN="LEFT"/>+ ADMIN : Role<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Review [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Review</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ userId() : String<BR ALIGN="LEFT"/>+ productId() : String<BR ALIGN="LEFT"/>+ text() : String<BR ALIGN="LEFT"/>+ rating() : Integer<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Product [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Product</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ active() : boolean<BR ALIGN="LEFT"/>+ sold() : int<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ProductFilter [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>ProductFilter</B></TD></TR><TR><TD ALIGN="LEFT">+ categoryId() : String<BR ALIGN="LEFT"/>+ minimumPrice() : Money<BR ALIGN="LEFT"/>+ maximumPrice() : Money<BR ALIGN="LEFT"/>+ brand() : String<BR ALIGN="LEFT"/>+ minimumRating() : Integer<BR ALIGN="LEFT"/>+ inStockOnly() : boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+SortOrder [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">«enumeration»</FONT><BR/><B>SortOrder</B></TD></TR><TR><TD ALIGN="LEFT">+ CHEAPEST : SortOrder<BR ALIGN="LEFT"/>+ MOST_EXPENSIVE : SortOrder<BR ALIGN="LEFT"/>+ NEWEST : SortOrder<BR ALIGN="LEFT"/>+ MOST_POPULAR : SortOrder<BR ALIGN="LEFT"/>+ TOP_RATED : SortOrder<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+StockChange [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>StockChange</B></TD></TR><TR><TD ALIGN="LEFT">+ actorId() : String<BR ALIGN="LEFT"/>+ productId() : String<BR ALIGN="LEFT"/>+ beforeStock() : int<BR ALIGN="LEFT"/>+ afterStock() : int<BR ALIGN="LEFT"/>+ reason() : String<BR ALIGN="LEFT"/>+ occurredAt() : Instant<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Rules [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Rules</B></TD></TR><TR><TD ALIGN="LEFT">+ positive(int) : int<BR ALIGN="LEFT"/>+ text(String, String, int) : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Category [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Category</B></TD></TR><TR><TD ALIGN="LEFT">+ id() : String<BR ALIGN="LEFT"/>+ name() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Money [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e6f2ee"><FONT POINT-SIZE="9">model</FONT><BR/><B>Money</B></TD></TR><TR><TD ALIGN="LEFT">+ amount() : BigDecimal<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+User -> Address [arrowhead=vee label="addresses" headlabel="0..*" labeldistance=1.7];
+User -> Role [arrowhead=vee label="role" headlabel="1" labeldistance=1.7];
+User -> Rules [style=dashed arrowhead=vee label="validates"];
+Review -> User [style=dashed arrowhead=vee color="#697989" label="userId (lookup)" headlabel="1" labeldistance=1.7];
+Review -> Product [style=dashed arrowhead=vee color="#697989" label="productId (lookup)" headlabel="1" labeldistance=1.7];
+StockChange -> Product [style=dashed arrowhead=vee color="#697989" label="productId (lookup)" headlabel="1" labeldistance=1.7];
+StockChange -> User [style=dashed arrowhead=vee color="#697989" label="actorId (lookup)" headlabel="1" labeldistance=1.7];
+ProductFilter -> Category [style=dashed arrowhead=vee color="#697989" label="categoryId (lookup)" headlabel="0..1" labeldistance=1.7];
+ProductFilter -> Money [arrowhead=vee label="min / max price" headlabel="0..2" labeldistance=1.7];
+Review -> Rules [style=dashed arrowhead=vee label="validates"];
+{ rank=same; Review; StockChange; ProductFilter; SortOrder; }
+{ rank=same; User; Product; Category; Money; }
+{ rank=same; Address; Role; Rules; }
+}

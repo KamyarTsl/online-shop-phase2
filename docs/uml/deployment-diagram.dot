@@ -1,0 +1,26 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+
+graph [compound=true];
+node [style=filled fillcolor="#eef4fa" margin="0.14,0.11"];
+subgraph cluster_device {
+  label="«device»  User workstation";
+  style="rounded"; color="#647e94";
+  os [shape=box label="«executionEnvironment»
+Operating system terminal"];
+  subgraph cluster_jvm {
+    label="«executionEnvironment»  Java Virtual Machine";
+    style="rounded"; color="#647e94";
+    app [shape=note label="«artifact»
+target/classes – compiled Java classes
+Entry point: ir.aut.shop.Main"];
+    runtime [shape=box fillcolor="#e6f2ee" label="Application objects
+In-memory data for the current process"];
+    app -> runtime [style=dashed arrowhead=vee label="starts"];
+  }
+  os -> app [label="standard input and output" dir=both arrowhead=vee arrowtail=vee];
+}
+
+}

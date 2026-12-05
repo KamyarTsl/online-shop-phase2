@@ -1,0 +1,28 @@
+digraph UML {
+graph [bgcolor="transparent", pad="0.12", nodesep="0.22", ranksep="0.42", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans", fontsize=10, charset="UTF-8"];
+node [fontname="DejaVu Sans", fontsize=10, fontcolor="#172b3a", color="#586d80"];
+edge [fontname="DejaVu Sans", fontsize=8.5, fontcolor="#203d56", color="#536d82", arrowsize=0.68, penwidth=1.05];
+rankdir=TB;
+Main [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">shop</FONT><BR/><B>Main</B></TD></TR><TR><TD ALIGN="LEFT">+ main(String[]) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ShopCli [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">cli</FONT><BR/><B>ShopCli</B></TD></TR><TR><TD ALIGN="LEFT">- sessionId : String<BR ALIGN="LEFT"/>- running : boolean<BR ALIGN="LEFT"/>- paymentOutcome : Consumer&lt;Boolean&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ run() : void<BR ALIGN="LEFT"/>- execute(String) : void<BR ALIGN="LEFT"/>- pay() : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ConsoleRecoveryDelivery [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">cli</FONT><BR/><B>ConsoleRecoveryDelivery</B></TD></TR><TR><TD ALIGN="LEFT">- output : PrintStream<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">+ deliver(String, String) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+RecoveryDelivery [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>RecoveryDelivery</B></TD></TR><TR><TD ALIGN="LEFT">+ deliver(String, String) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+AuthService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>AuthService</B></TD></TR></TABLE>>];
+UserService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>UserService</B></TD></TR></TABLE>>];
+ProductService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>ProductService</B></TD></TR></TABLE>>];
+CartService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>CartService</B></TD></TR></TABLE>>];
+OrderService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>OrderService</B></TD></TR></TABLE>>];
+PaymentService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>PaymentService</B></TD></TR></TABLE>>];
+ReviewService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e4edf7"><FONT POINT-SIZE="9">service</FONT><BR/><B>ReviewService</B></TD></TR></TABLE>>];
+Main -> ShopCli [style=dashed arrowhead=vee label="creates"];
+Main -> ConsoleRecoveryDelivery [style=dashed arrowhead=vee label="creates"];
+ConsoleRecoveryDelivery -> RecoveryDelivery [style=dashed arrowhead=empty];
+ShopCli -> AuthService [arrowhead=vee label="auth" headlabel="1" labeldistance=1.7];
+ShopCli -> UserService [arrowhead=vee label="users" headlabel="1" labeldistance=1.7];
+ShopCli -> ProductService [arrowhead=vee label="products" headlabel="1" labeldistance=1.7];
+ShopCli -> CartService [arrowhead=vee label="carts" headlabel="1" labeldistance=1.7];
+ShopCli -> OrderService [arrowhead=vee label="orders" headlabel="1" labeldistance=1.7];
+ShopCli -> PaymentService [arrowhead=vee label="payments" headlabel="1" labeldistance=1.7];
+ShopCli -> ReviewService [arrowhead=vee label="reviews" headlabel="1" labeldistance=1.7];
+{ rank=same; AuthService; UserService; ProductService; CartService; OrderService; PaymentService; ReviewService; }
+}
